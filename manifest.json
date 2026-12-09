@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "YT Fix",
+  "version": "0.1.0",
+  "description": "Saner keyboard handling on YouTube watch pages.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["common.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_ui": { "page": "options.html" },
+  "browser_specific_settings": { "gecko": { "id": "yt-fix@local" } }
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 14px system-ui, sans-serif; padding: 12px; }
+    td { padding: 3px 8px; }
+    button { min-width: 140px; font-family: monospace; }
+    input { width: 60px; }
+  </style>
+</head>
+<body>
+  <h3>Keys</h3>
+  <p>Click a key, then press the new one. Esc cancels.</p>
+  <table id="keys"></table>
+  <h3>Amounts</h3>
+  <table>
+    <tr><td>Seek (s)</td><td><input type="number" id="seek" min="1"></td></tr>
+    <tr><td>Long seek (s)</td><td><input type="number" id="longSeek" min="1"></td></tr>
+    <tr><td>Volume step (%)</td><td><input type="number" id="volStep" min="1" max="100"></td></tr>
+  </table>
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
