@@ -18,7 +18,7 @@ There are two modes: **video** and **page**. Press **Tab** to switch between the
 
 Keys are ignored while you're typing in a text field. Other YouTube shortcuts (k, j, l, f, m, c, `,`, `.` and so on) still work. Speed resets on each new video.
 
-You can rebind keys and change the seek and volume amounts in the extension's Preferences (`about:addons` → YT Fix → Preferences).
+You can rebind keys and change the seek and volume amounts in the extension's Preferences (`about:addons` → YT Kbd Fixer → Preferences).
 
 ## Install
 

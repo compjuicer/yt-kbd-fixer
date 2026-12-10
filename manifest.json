@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "YT Fix",
+  "name": "YT Kbd Fixer",
   "version": "0.1.0",
   "description": "Saner keyboard handling on YouTube watch pages.",
   "permissions": ["storage"],
@@ -13,7 +13,7 @@
   ],
   "options_ui": { "page": "options.html" },
   "browser_specific_settings": { "gecko": {
-    "id": "yt-fix@local",
+    "id": "yt-kbd-fixer@local",
     "data_collection_permissions": { "required": ["none"] }
   } }
 }
