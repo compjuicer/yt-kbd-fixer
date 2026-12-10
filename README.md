@@ -29,9 +29,9 @@ The extension isn't signed by Mozilla, so it needs **Firefox Developer Edition**
    ```sh
    git clone https://github.com/compjuicer/yt-kbd-fixer.git
    cd yt-kbd-fixer
-   zip -r ../yt-kbd-fixer.xpi . -x '.git/*'
+   ./build.sh   # writes build/yt-kbd-fixer-<version>.xpi
    ```
-3. Open `about:addons`, click the gear icon, choose **Install Add-on From File…**, and pick `yt-kbd-fixer.xpi`.
+3. Open `about:addons`, click the gear icon, choose **Install Add-on From File…**, and pick the `.xpi` from `build/`.
 
 ### Try it without installing (any Firefox)
 

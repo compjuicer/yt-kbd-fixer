@@ -42,4 +42,4 @@ The extension has not yet been tested in a real browser. The riskiest assumption
 
 ## Dev loop
 
-Load `manifest.json` from `about:debugging#/runtime/this-firefox`, and click Reload after edits. To package: `zip -r ../yt-kbd-fixer.xpi . -x '.git/*'`.
+Load `manifest.json` from `about:debugging#/runtime/this-firefox`, and click Reload after edits. To package, run `./build.sh`. It writes `build/yt-kbd-fixer-<version>.xpi` (gitignored), taking the version from `manifest.json`. The version is semver: bump it before each Mozilla upload, because Mozilla rejects a version number it has already seen.
