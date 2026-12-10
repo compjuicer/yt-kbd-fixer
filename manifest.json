@@ -12,5 +12,8 @@
     }
   ],
   "options_ui": { "page": "options.html" },
-  "browser_specific_settings": { "gecko": { "id": "yt-fix@local" } }
+  "browser_specific_settings": { "gecko": {
+    "id": "yt-fix@local",
+    "data_collection_permissions": { "required": ["none"] }
+  } }
 }
