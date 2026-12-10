@@ -32,9 +32,4 @@ function render() {
 loadCfg().then(c => {
   cfg = c;
   render();
-  for (const n of ['seek', 'longSeek', 'volStep']) {
-    const el = document.getElementById(n);
-    el.value = cfg[n];
-    el.onchange = () => { cfg[n] = +el.value; save(); };
-  }
 });

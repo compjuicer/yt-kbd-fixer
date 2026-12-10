@@ -4,8 +4,6 @@ const DEFAULTS = {
     playPause: 'Space',
     seekBack: 'ArrowLeft',
     seekFwd: 'ArrowRight',
-    longSeekBack: 'Shift+ArrowLeft',
-    longSeekFwd: 'Shift+ArrowRight',
     volUp: 'ArrowUp',
     volDown: 'ArrowDown',
     speed1: '1',
@@ -13,24 +11,18 @@ const DEFAULTS = {
     speed3: '3',
     speed4: '4',
   },
-  seek: 5,
-  longSeek: 30,
-  volStep: 5,
 };
+
+const SPEEDS = { speed1: 1, speed2: 1.5, speed3: 2, speed4: 4 };
 
 const LABELS = {
   toggleMode: 'Toggle video / page mode',
   playPause: 'Play / pause',
-  seekBack: 'Seek back',
-  seekFwd: 'Seek forward',
-  longSeekBack: 'Long seek back',
-  longSeekFwd: 'Long seek forward',
-  volUp: 'Volume up',
-  volDown: 'Volume down',
-  speed1: 'Speed 1x',
-  speed2: 'Speed 2x',
-  speed3: 'Speed 3x',
-  speed4: 'Speed 4x',
+  seekBack: 'Seek back 5s',
+  seekFwd: 'Seek forward 5s',
+  volUp: 'Volume up 5%',
+  volDown: 'Volume down 5%',
+  ...Object.fromEntries(Object.entries(SPEEDS).map(([a, r]) => [a, `Speed ${r}x`])),
 };
 
 function combo(e) {

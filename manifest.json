@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YT Kbd Fixer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Saner keyboard handling on YouTube watch pages.",
   "permissions": ["storage"],
   "content_scripts": [

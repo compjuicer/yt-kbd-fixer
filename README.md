@@ -10,15 +10,14 @@ There are two modes: **video** and **page**. Press **Tab** to switch between the
 | --- | --- | --- |
 | Tab / Shift+Tab | Switch to page mode | Switch to video mode |
 | Left / Right | Seek 5s | Scroll |
-| Shift+Left / Right | Seek 30s | Scroll |
 | Up / Down | Volume ±5% | Scroll |
 | Space | Play / pause | Scroll |
-| 1 – 4 | Speed 1x – 4x | Nothing |
+| 1 – 4 | Speed 1x, 1.5x, 2x, 4x | Nothing |
 | 0, 5 – 9 | Nothing (no more accidental jumps) | Nothing |
 
-Keys are ignored while you're typing in a text field. Other YouTube shortcuts (k, j, l, f, m, c, `,`, `.` and so on) still work. Speed resets on each new video.
+Keys are ignored while you're typing in a text field. Other YouTube shortcuts (k, j, l, f, m, c, `,`, `.` and so on) still work. All actions are performed by YouTube's own player, so you see YouTube's usual icons and speed display.
 
-You can rebind keys and change the seek and volume amounts in the extension's Preferences (`about:addons` → YT Kbd Fixer → Preferences).
+You can rebind keys in the extension's Preferences (`about:addons` → YT Kbd Fixer → Preferences).
 
 ## Install
 
@@ -41,7 +40,7 @@ Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**
 
 The code is plain JavaScript with no build step.
 
-- `content.js`: key handling, mode switching and player control
+- `content.js`: key handling and mode switching; actions are replayed as YouTube's own shortcut keys
 - `common.js`: default key bindings and settings, shared with the options page
 - `options.html` / `options.js`: the Preferences page
 

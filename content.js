@@ -1,39 +1,51 @@
 let cfg = DEFAULTS;
 let mode = 'video';
-let rateTouched = false;
 
 loadCfg().then(c => cfg = c);
 browser.storage.onChanged.addListener(() => loadCfg().then(c => cfg = c));
 
 const playerEl = () => document.getElementById('movie_player');
-const player = () => playerEl()?.wrappedJSObject;
 const video = () => document.querySelector('#movie_player video');
 const isWatch = () => location.pathname === '/watch';
 
-function setVolume(delta) {
-  const p = player();
-  p.setVolume(Math.max(0, Math.min(100, p.getVolume() + delta)));
-  if (delta > 0 && p.isMuted()) p.unMute();
+// YouTube's own shortcuts, replayed so its player does the work and shows its own UI.
+const YT = {
+  playPause: { key: 'k', code: 'KeyK', keyCode: 75 },
+  left: { key: 'ArrowLeft', code: 'ArrowLeft', keyCode: 37 },
+  right: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 },
+  up: { key: 'ArrowUp', code: 'ArrowUp', keyCode: 38 },
+  down: { key: 'ArrowDown', code: 'ArrowDown', keyCode: 40 },
+  faster: { key: '>', code: 'Period', keyCode: 190, shiftKey: true },
+  slower: { key: '<', code: 'Comma', keyCode: 188, shiftKey: true },
+};
+
+function press(k, times = 1) {
+  for (let i = 0; i < times; i++) {
+    playerEl().dispatchEvent(new KeyboardEvent('keydown', { ...k, bubbles: true, cancelable: true }));
+  }
 }
 
 function setSpeed(rate) {
-  video().playbackRate = rate;
-  rateTouched = true;
+  const v = video();
+  for (let i = 0; i < 20 && v.playbackRate !== rate; i++) {
+    const prev = v.playbackRate;
+    press(rate > prev ? YT.faster : YT.slower);
+    if (v.playbackRate === prev || (prev < rate) !== (v.playbackRate < rate)) break;
+  }
+  if (v.playbackRate !== rate) v.playbackRate = rate;
 }
 
 const actions = {
-  playPause: () => { const v = video(); v.paused ? v.play() : v.pause(); },
-  seekBack: () => video().currentTime -= cfg.seek,
-  seekFwd: () => video().currentTime += cfg.seek,
-  longSeekBack: () => video().currentTime -= cfg.longSeek,
-  longSeekFwd: () => video().currentTime += cfg.longSeek,
-  volUp: () => setVolume(cfg.volStep),
-  volDown: () => setVolume(-cfg.volStep),
-  speed1: () => setSpeed(1),
-  speed2: () => setSpeed(2),
-  speed3: () => setSpeed(3),
-  speed4: () => setSpeed(4),
+  playPause: () => press(YT.playPause),
+  seekBack: () => press(YT.left),
+  seekFwd: () => press(YT.right),
+  volUp: () => press(YT.up),
+  volDown: () => press(YT.down),
+  ...Object.fromEntries(Object.entries(SPEEDS).map(([a, r]) => [a, () => setSpeed(r)])),
 };
+
+// e.code -> whether keyup/keypress should also be preventDefault'ed
+const swallowed = new Map();
 
 function flash() {
   const r = mode === 'video'
@@ -61,10 +73,11 @@ function setMode(m) {
 function stop(e) {
   e.preventDefault();
   e.stopImmediatePropagation();
+  swallowed.set(e.code, true);
 }
 
 window.addEventListener('keydown', e => {
-  if (!isWatch()) return;
+  if (!e.isTrusted || !isWatch()) return;
   const t = e.composedPath()[0];
   if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
 
@@ -91,19 +104,22 @@ window.addEventListener('keydown', e => {
 
   if (m === 'page' && /^(Shift\+)?(Arrow\w+|Space|PageUp|PageDown|Home|End)$/.test(c)) {
     e.stopImmediatePropagation();
+    swallowed.set(e.code, false);
   }
 }, true);
+
+for (const type of ['keypress', 'keyup']) {
+  window.addEventListener(type, e => {
+    if (!e.isTrusted || !swallowed.has(e.code)) return;
+    if (swallowed.get(e.code)) e.preventDefault();
+    e.stopImmediatePropagation();
+    if (type === 'keyup') swallowed.delete(e.code);
+  }, true);
+}
 
 window.addEventListener('mousedown', e => {
   if (!isWatch() || document.fullscreenElement) return;
   setMode(e.target.closest?.('#movie_player') ? 'video' : 'page');
 }, true);
 
-document.addEventListener('yt-navigate-finish', () => {
-  mode = 'video';
-  if (rateTouched) {
-    const v = video();
-    if (v) v.playbackRate = 1;
-    rateTouched = false;
-  }
-});
+document.addEventListener('yt-navigate-finish', () => mode = 'video');
